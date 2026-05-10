@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cuponera para mamá 🤍</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Sacramento&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <!-- GSAP -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== PANTALLA PORTADA ========== -->
+  <div id="cover-screen" class="screen active">
+
+    <!-- Decoraciones de fondo -->
+    <div class="bg-doodles" aria-hidden="true">
+      <span class="doodle d1">✦</span>
+      <span class="doodle d2">♡</span>
+      <span class="doodle d3">✿</span>
+      <span class="doodle d4">✦</span>
+      <span class="doodle d5">♡</span>
+      <span class="doodle d6">✿</span>
+      <span class="doodle d7">✦</span>
+      <span class="doodle d8">♡</span>
+    </div>
+
+    <div class="cover-card">
+      <!-- Cinta decorativa superior -->
+      <div class="ribbon ribbon-top"></div>
+
+      <!-- Contenido de la portada -->
+      <div class="cover-inner">
+        <p class="cover-eyebrow">para ti, con todo mi amor</p>
+
+        <h1 class="cover-title">Cuponera<br/>para mamá<br/>De: su hija</h1>
+
+        <div class="cover-divider">
+          <span>♡</span>
+          <span class="divider-line"></span>
+          <span>♡</span>
+        </div>
+
+        <p class="cover-subtitle">
+          "Única regla: durante estas citas<br/>
+          está prohibido pelear."
+        </p>
+
+        <div class="cover-tag">
+          <span>7 cupones especiales</span>
+        </div>
+
+        <button class="btn-open" id="btn-open" onclick="openCouponBook()">
+          <span class="btn-icon">🎀</span>
+          Abrir cuponera
+        </button>
+      </div>
+
+      <!-- Borde festoneado inferior -->
+      <div class="ribbon ribbon-bottom"></div>
+    </div>
+
+    <!-- Sticker decorativo -->
+    <div class="sticker sticker-1" aria-hidden="true">✨</div>
+    <div class="sticker sticker-2" aria-hidden="true">🌸</div>
+  </div>
+
+
+  <!-- ========== PANTALLA CUPONERA ========== -->
+  <div id="book-screen" class="screen">
+
+    <header class="book-header">
+      <button class="btn-back" onclick="goBack()">← regresar</button>
+      <h2 class="book-header-title">Cuponera 🤍</h2>
+      <span class="used-count" id="used-count">0/7 redimidos</span>
+    </header>
+
+    <div class="coupons-list" id="coupons-list">
+      <!-- Los cupones se generan con JS -->
+    </div>
+
+    <!-- Mensaje final -->
+    <footer class="book-footer">
+      <div class="footer-card">
+        <p class="footer-quote">
+          "No prometo que nunca peleemos,<br/>
+          pero sí prometo seguir intentando<br/>
+          estar cerca de ti."
+        </p>
+        <span class="footer-heart">♡</span>
+      </div>
+    </footer>
+  </div>
+
+
+  <!-- ========== OVERLAY DE REDENCIÓN ========== -->
+  <div id="redeem-overlay" class="redeem-overlay hidden" onclick="closeRedeemOverlay()">
+    <div class="redeem-card" onclick="event.stopPropagation()">
+      <div class="redeem-icon" id="redeem-icon">🤍</div>
+      <h3 class="redeem-title">¡Cupón redimido!</h3>
+      <p class="redeem-msg">Cupón redimido con amor 🤍</p>
+      <p class="redeem-sub" id="redeem-coupon-name"></p>
+      <button class="btn-close-overlay" onclick="closeRedeemOverlay()">cerrar ✨</button>
+    </div>
+  </div>
+
+
+  <!-- ========== SONIDO OCULTO ========== -->
+  <!-- Usamos la API de AudioContext para un sonidito suave sin archivos externos -->
+
+  <script src="script.js"></script>
+</body>
+</html>
